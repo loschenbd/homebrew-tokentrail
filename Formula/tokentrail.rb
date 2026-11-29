@@ -1,8 +1,8 @@
 class Tokentrail < Formula
   desc "Local ledger and trail-map for Claude Code spend"
   homepage "https://tokentrail.benjaminloschen.com"
-  url "https://github.com/loschenbd/tokentrail/archive/refs/tags/v0.19.1.tar.gz"
-  sha256 "01b7900d9f91970e433ba5e82664036ff5bad58545644e2a6575e3e06e054a9f"
+  url "https://github.com/loschenbd/tokentrail/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "b2babf5b8bbc003bd4b8a0d80b1cf3cceaeefad88424963dba01f31e78f6556f"
   license "MIT"
 
   # Pin node@20 so better-sqlite3's prebuilt binary is available. Newer
