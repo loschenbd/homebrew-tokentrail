@@ -39,7 +39,8 @@ class Tokentrail < Formula
       system "bash", "scripts/menubar-native/build.sh"
     rescue
       opoo "Menu-bar app build failed (Swift toolchain?) — CLI installed. Run " \
-           "`xcode-select --install`, then `tokentrail init` to add it."
+           "`xcode-select --install` and `brew reinstall tokentrail`, then " \
+           "`tokentrail setup app --apply` to add it."
     end
 
     libexec.install Dir["*"]
@@ -49,20 +50,21 @@ class Tokentrail < Formula
 
   def caveats
     <<~EOS
-      Finish setup with:
+      On a new install, see what the last 7 days of Claude Code cost:
 
-        tokentrail init
+        tokentrail
 
-      That registers the launchd dashboard daemon, links the Claude Code
-      skills, installs the Stop hook in the current repo's
-      .claude/settings.json, and installs the native Tokentrail menu-bar app
-      into ~/Applications/ (launched via a LaunchAgent; your running total
-      appears within ~60s).
+      That only reads your transcripts in ~/.claude/projects and changes
+      nothing else. Then it offers each set-up step on its own (the launchd
+      daemon, the menu-bar app, plan limits, the Claude Code statusline,
+      skills and the Stop hook), with what it writes and the command that
+      undoes it. `tokentrail setup` shows them again; `tokentrail init` does
+      them all at once.
 
       The menu-bar app is built from source during install, so it's ad-hoc
       signed and runs without a Gatekeeper prompt. If it didn't build, install
-      the Swift toolchain with `xcode-select --install` and re-run
-      `tokentrail init`.
+      the Swift toolchain with `xcode-select --install`, run
+      `brew reinstall tokentrail`, then `tokentrail setup app --apply`.
     EOS
   end
 
