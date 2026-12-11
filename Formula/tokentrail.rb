@@ -5,12 +5,14 @@ class Tokentrail < Formula
   sha256 "6364fdcc61a38fbda716aad8664e5ad6827b0110a352ba924429f3f49f7482ab"
   license "MIT"
 
-  # Pin node@20 so better-sqlite3's prebuilt binary is available. Newer
-  # `node` (currently v26) doesn't have a matching better-sqlite3 prebuild
-  # yet, forcing a multi-minute node-gyp source build that also requires
-  # an up-to-date Xcode Command Line Tools install. node 20 matches the
-  # CLI's engines.node and dodges both problems.
-  depends_on "node@20"
+  # Pin a Node LTS that better-sqlite3 ships a prebuilt binary for. An
+  # unpinned `node` (currently v26) can run ahead of those prebuilds,
+  # forcing a multi-minute node-gyp source build that also requires an
+  # up-to-date Xcode Command Line Tools install. Homebrew disabled node@20
+  # on 2026-10-28, which broke fresh installs; node@24 is supported until
+  # 2028-10-30. Tokentrail 0.24.1+ pins better-sqlite3 ~12.9.0, which has
+  # prebuilds for Node 20 and 24.
+  depends_on "node@24"
   depends_on "python" => :build
 
   def install
