@@ -65,6 +65,10 @@ class Tokentrail < Formula
       signed and runs without a Gatekeeper prompt. If it didn't build, install
       the Swift toolchain with `xcode-select --install`, run
       `brew reinstall tokentrail`, then `tokentrail setup app --apply`.
+
+      To remove it, run `tokentrail uninstall` before `brew uninstall tokentrail`.
+      It undoes each set-up step and moves Tokentrail's data to the Trash;
+      `tokentrail uninstall --dry-run` lists it all first.
     EOS
   end
 
